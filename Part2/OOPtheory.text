@@ -1,0 +1,264 @@
+everything is object 
+object is an instance of  class 
+class is blueprint for object 
+object has properties(variables) and methods
+
+
+// methods 
+// methods overloading basically combinations of parameter two dimension to play with 
+// type and number of parameters 
+
+
+// stack heap and method area 
+//into method area ---> class meta data(information)-->method bytecode and field information(info about variable declared in the class)
+
+// heap 
+// arrays and objects 
+// instance variable of object
+
+// stack 
+// methods and 
+// reference variable 
+// local variable and execution state 
+ 
+
+ 
+ // encapsulation how it is stored in one unit 
+ // this refers to the current object.
+
+ // constructor gets called automatically once the object is created 
+ // default constructor is always there even if you dont mention it in class 
+
+ // variable inside class are instance variable 
+ // variable inside a method are called local variable 
+ // static makes a variable common/shared among all objects of a class.
+
+ // static variable should be access via class itself not by objects since its common for all 
+
+ // you can use static variable inside a static method 
+ // but to use instance variable inside a static method would require object reference 
+
+
+ // static block gets executed only one after the objects gets called 
+
+
+ // or you can still gets the class load without creating object.
+ -- A class can be loaded without creating an object. In fact, Java can execute a static block even if you never create an object.
+ Concept	Meaning
+Class loading	JVM loads class bytecode
+Linking: JVM verifies the bytecode, prepares static fields, and resolves references as needed.
+Class initialization	Static variables and static blocks execute
+Static initialization happens once per class loader, not once per object.
+Object instantiation	An object is created using new
+
+typically for class loading linking initialization object instantiation was required 
+but you can do you can execute static block wihtout creating object 
+Class.forName()
+By default, this triggers:
+- Class loading if necessary.
+- Linking if necessary.
+- Class initialization, including static variable initializers and static blocks. 
+
+
+// naming convention 
+// class and interface - Calc,Runable
+// variable and methods - age,show()
+// constructor method - Human()
+
+// constant - PIE
+showMyMarks() - method 
+MyData - class 
+
+
+-- age - variable
+-- DATA - constant
+-- Human() -- constructor method 
+
+-- anonymouse object and reference object 
+
+-- inheritance 
+-- parent class              -  child class 
+-- base class                -  derived class 
+-- super class               -  sub class  
+
+Advcal  extends    calc 
+subclass  extends superclass 
+AdvCal is a Calc
+
+so there is single level inheritance and multi level inheritance
+but 
+java does not support multiple inheritance
+A   B 
+  C 
+  Cant C cant extend A and B 
+
+  but there could be hierrachy 
+  like 
+  A 
+  B 
+  C 
+multilevel inheritance and multiple inheritance is two differen things 
+
+
+// this and super 
+// so every constructor has either of this 
+// by default it is super()
+// you can make it explicity super() or super(parameter)
+// you can skip super() if you want to call this()
+
+// if a class does not extends anything it does by default Object class 
+
+
+- this() → delegates to another constructor in the same class.
+- super() → calls the parent constructor.
+- If a constructor has neither explicitly, Java inserts super() (provided the superclass has an accessible no-argument constructor).
+
+- Overloading = Same method name, different parameters.
+- Overriding = Same method signature, different implementation in child class.
+
+Feature	Overloading	Overriding
+Polymorphism	Compile-time	Runtime
+Method name	Same	Same
+Parameters	Must differ	Must match
+Inheritance	Not required	Required
+Return type	Can differ if parameters differ	Same or covariant
+Binding	Static	Dynamic
+
+
+Access Modifiers 
+private - only in same class 
+defualt - only in same package 
+protetcted - same package + different package within subclass 
+public - everywhere 
+
+
+inside one file only one public class 
+
+
+Polymorphism 
+many form 
+- 2 types 
+-- compile time -- early binding -- overloading 
+-- run time  -- late binding -- Overridings
+
+
+dynamic method dispatch 
+computer 
+laptop 
+laptop is a computer 
+lapop extends computer 
+computer obj = new laptop();
+type as parent and object can be of child 
+
+
+// final keywoard 
+with variable to make it constant
+with class it can be used to stop inheritance
+with method to stop method overiding 
+if we use final keyword against the variable,class,method 
+
+
+// Object - toString, equals, hashcode 
+// so by default class extends object class 
+// and inhrerit objects methods and stuff 
+
+
+Situation	==	.equals()
+Two different objects, default equals	false	false
+Two different objects, overridden equals with same content	false	true
+Two references pointing to the same object	true	true
+
+
+typecasting 
+-- upcasting 
+-- downcasting 
+   A obj =(A) new B();
+        // same as A obj = new B();
+        obj.show1();
+        B obj1 =(B) obj;
+
+
+Wrapper classes - much helpful with collections and framework
+int - Integer 
+
+auto (boxing and unboxing)
+when you store prmitive type inside a wrapper class that is autoboxing or boxing
+when you pulled the value from the object
+
+
+Abstract - a idea/design 
+you scant create object of abstract class 
+abstract method can only be inside abstract class
+and the child class should define the abstract method 
+
+you can have abstract class with or wihtout abstract methods and only normal methods 
+
+you can have object out of concrete class 
+
+
+
+-- InnerClass
+WHen class is fully dependen on someclass so you can have innerclass 
+
+
+In Java, an inner (nested) class can be static, but an outer/top-level class cannot be declared static.
+
+-- inner anonymouse class 
+-- can work for concrete class and abstract class as well.
+
+
+Interface modern version of abstract 
+-- interface are not class
+where as abstract class are class 
+every method in the interface are public abstract by default 
+
+since abstract is a  class 
+if we defin the method in a class we say extends 
+but in case of interface we say 
+class A implments Interface 
+
+in interface variables are final and static by defualt 
+we can do one class implemnting multiple interfaces
+
+class - class -> extends 
+class - interface - implments
+interface - interface -> extends 
+
+
+-- enums - special type used to define fixed set of constants 
+special class like type 
+enum constant are default public static final 
+cant creat object using new 
+can be used with switch 
+can have constructor,variable and methods 
+and constructor are private in enums because we dont want anyone to use it or create objects out of it 
+
+
+Annotations 
+Annotations are metadata that provide additional information about Java code.
+annotations tell the compiler, JVM, or frameworks something about your code.
+
+Type	Meaning
+Marker annotation	No parameters
+Single-value annotation	One value
+Full annotation	Multiple values
+@Override
+@SuppressWarnings("unchecked")
+@MyAnnotation(
+    name = "Neha",
+    age = 28
+)
+custom annotation 
+@interface MyAnnotation {
+    String name();
+    int age();
+}
+@MyAnnotation(name = "Neha", age = 28)
+class Demo {
+}
+
+
+Type of interface 
+normal inteface - more than two methods (abstract) obvisouly
+sam/functional - single abstract method 
+marker interface - no methods

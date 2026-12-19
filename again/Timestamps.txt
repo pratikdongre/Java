@@ -1,0 +1,41 @@
+21 nov 6:39 :------- 36:08 (jvm jre how java works)
+
+            java gets compiled to byte code 
+            each os has jvm/jre 
+
+            for devlopment we need jdk which has jre which has jvm and librarires
+
+            jdk has jre and jre had jvm and libraries 
+
+            Journey 
+            Hello.java -- code 
+            Hello.class -- byte code after compiling the .java 
+
+
+24 nov -- 05:36 :----- 1:16:35 (operators)
+
+27 nov -- 07:13 ------ 3:02:20 (class objects )
+
+
+dec 4 -- 4:19:51
+
+exception are run time error 
+array is an object 
+arrays are used when we have fixed size and need to store multiple values of same type 
+
+int → primitive data type
+Integer → wrapper class
+String → predefined class
+
+dec 5 08:45 ----- 4:45:10
+String are immutable 
+generally String are created under area called string constand pool inside heap .
+if explicity created object out of String class then inside heap instead string constant pool.
+== tells us about references 
+.equalsto() tells us about text it has 
+
+for mutablity in string 
+we have StringBuffer and StringBuilder 
+
+StringBuffer is thread safe
+StringBuilder is not thread safe 
